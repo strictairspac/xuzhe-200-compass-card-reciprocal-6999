@@ -38,7 +38,12 @@
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
 
 .comparison-controls, .comparison-summaries, .comparison-group { margin-bottom: 1rem; }
-.comparison-controls .actions { margin-top: 1rem; flex-wrap: wrap; }
+.retest-grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1rem; }
+.retest-slot { background: var(--panel); padding: 14px; }
+.retest-slot small { font: 600 12px var(--code); color: var(--accent); }
+.retest-slot h3 { font-size: clamp(19px,2vw,26px); margin: 4px 0 8px; }
+.retest-slot p { margin: 0; font-size: 13px; }
+@media (max-width: 720px) { .retest-grid { grid-template-columns: minmax(0,1fr); } }.comparison-controls .actions { margin-top: 1rem; flex-wrap: wrap; }
 .comparison-summaries h2 { margin-bottom: 0; }
 .comparison-group table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .comparison-group th, .comparison-group td { padding: .6rem .35rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }

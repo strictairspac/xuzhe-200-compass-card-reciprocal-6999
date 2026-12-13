@@ -10,7 +10,16 @@ export type PlotBlock = { x: number; y: number; width: number; height: number; l
 export type PlotPath = { points: [number, number][]; tone?: Tone; color?: string; filled?: boolean }
 export type PlotLayout = { width: number; height: number; blocks?: PlotBlock[]; paths?: PlotPath[] }
 export type Plot = { title: string; unit: string; marks: Mark[]; variant: 'bars' | 'line' | 'range' | 'matrix' | 'stack'; layout?: PlotLayout }
-export type Result = { headline: string; summary: string; metrics: Metric[]; findings: Finding[]; plot: Plot }
+export type RetestSlot = {
+  stationId: string
+  stationName: string
+  groups: string[]
+  oneWayGroups: string[]
+  stoppedGroups: string[]
+  detail: string
+}
+export type RetestPlan = { thisClass: RetestSlot | null; nextClass: RetestSlot | null; note: string }
+export type Result = { headline: string; summary: string; metrics: Metric[]; findings: Finding[]; plot: Plot; retest?: RetestPlan }
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'

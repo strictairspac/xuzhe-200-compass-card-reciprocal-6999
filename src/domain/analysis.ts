@@ -1,5 +1,6 @@
 import type { Finding, Item, Parameters, Result } from '../core/types'
 import { numberLabel as format } from '../core/workspace'
+import { buildRetestPlan } from './retest'
 
 function signed(angle: number) {
   return (angle % 360 + 540) % 360 - 180
@@ -42,5 +43,6 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
     ], findings,
     plot: { title: '各站带符号偏差', unit: '°', variant: 'bars', marks: rows.flatMap(row =>
       row.offset === undefined ? [] : [{ label: row.item.name, value: row.offset }]) },
+    retest: buildRetestPlan(rows),
   }
 }
